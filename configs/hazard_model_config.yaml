@@ -1,0 +1,29 @@
+# Hazard Model Configuration
+
+model:
+  name: hazard_classifier
+  version: 1.0
+  type: multi_class_classification
+  architecture: resnet18
+  pretrained: true
+  num_classes: 4
+
+training:
+  epochs: 15
+  batch_size: 16
+  learning_rate: 0.0001
+  optimizer: adam 
+  loss_function: cross_entropy
+
+preprocessing:
+  image_size: [380, 380]
+  normalize: true
+  augmentation: true
+
+evaluation:
+  metrics:
+    - accuracy
+    - precision_macro
+    - recall_macro
+    - f1_macro
+    - confusion_matrix

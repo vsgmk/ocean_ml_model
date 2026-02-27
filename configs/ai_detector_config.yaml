@@ -1,0 +1,29 @@
+# AI Detector Model Configuration
+
+model:
+  name: ai_detector
+  version: 1.0
+  type: classification
+  architecture: resnet18
+  pretrained: true
+  num_classes: 2
+
+training:
+  epochs: 50
+  batch_size: 32
+  learning_rate: 0.001
+  optimizer: adam
+  loss_function: cross_entropy
+
+preprocessing:
+  image_size: [224, 224]
+  normalize: true
+  augmentation: true
+
+evaluation:
+  metrics:
+    - accuracy
+    - precision
+    - recall
+    - f1_score
+    - roc_auc
